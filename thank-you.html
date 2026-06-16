@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="light">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | GARV 2026</title>
+    <meta name="description" content="Thank you for registering for GARV 2026.">
+    <link rel="icon" type="image/icon" href="./assets/images/gv-ico.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+        .accommodation-submit-btn {
+            min-height: 50px;
+            border: 1px solid #ffffff !important;
+            border-radius: 999px;
+            background: #ffffff !important;
+            color: #d90743 !important;
+            padding: 0 28px;
+            font-weight: 800;
+            box-shadow: none;
+            z-index: 1;
+        }
+
+        .accommodation-submit-btn::before {
+            display: none !important;
+        }
+
+        .accommodation-submit-btn:hover,
+        .accommodation-submit-btn:focus {
+            background: #fff4f7 !important;
+            color: #d90743 !important;
+            border-color: #ffffff !important;
+        }
+
+        .accommodation-submit-btn:disabled {
+            opacity: 0.72;
+            cursor: not-allowed;
+        }
+
+        .accommodation-status {
+            display: none;
+            margin: 14px 0 0;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+        }
+    </style>
+
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-PBFBRZTL');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PBFBRZTL" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <main class="thankyou-page">
+        <section class="thankyou-hero">
+            <div class="thankyou-shell">
+                <a href="./index.html" class="thankyou-logo" aria-label="GARV 2026 home">
+                    <img src="./assets/images/GARV-logo.webp" alt="GARV 2026 logo">
+                </a>
+
+                <div class="thankyou-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <p class="sec-eyebrow">Registration Confirmed</p>
+                <h1>Thank you for registering for GARV 2026</h1>
+                <p class="thankyou-copy">Your payment has been received successfully. A confirmation email will be
+                    shared with your registration details.</p>
+
+                <div class="thankyou-summary">
+                    <div>
+                        <span>Registration ID</span>
+                        <strong id="registrationId">-</strong>
+                    </div>
+                    <div>
+                        <span>Payment ID</span>
+                        <strong id="paymentId">-</strong>
+                    </div>
+                    <div>
+                        <span>Event Dates</span>
+                        <strong>5th &amp; 6th Sept 2026</strong>
+                    </div>
+                    <div>
+                        <span>Venue</span>
+                        <strong>Sheraton Grand, Brigade Gateway</strong>
+                    </div>
+                </div>
+
+                <div class="thankyou-accommodation-box">
+                    <label for="accommodationSelect">Do you need Accommodation? *</label>
+                    <select id="accommodationSelect" class="form-select">
+                        <option value="" selected>Choose</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                    <p id="accommodationMessage" class="mt-3 text-white mb-0" style="display: none; font-size: 14px; font-weight: 500; opacity: 0.9;"></p>
+                    <button id="accommodationSubmit" type="button" class="accommodation-submit-btn mt-3">Submit</button>
+                    <p id="accommodationStatus" class="accommodation-status"></p>
+                </div>
+
+                <div class="thankyou-poster-link-container">
+                    <a href="https://tiny.coguide.in/7yws8" class="service-card-link">Submit your poster/paper <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+                </div>
+
+                <div class="thankyou-actions">
+                    <a href="./index.html" class="btn-common btn-common--solid">Back to Home</a>
+                    <a href="./index.html#register" class="btn-common btn-common--outline">
+                        <span></span>
+                        New Registration
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const GARV_API_BASE_URL = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+            ? 'http://localhost:5000/api/v1'
+            : 'https://backend.garvbygarbhagudi.com/api/v1';
+
+        const params = new URLSearchParams(window.location.search);
+        const registrationId = params.get('registrationId') || '';
+        document.getElementById('registrationId').textContent = registrationId || '-';
+        document.getElementById('paymentId').textContent = params.get('paymentId') || '-';
+
+        const accSelect = document.getElementById('accommodationSelect');
+        const accMessage = document.getElementById('accommodationMessage');
+        const accSubmit = document.getElementById('accommodationSubmit');
+        const accStatus = document.getElementById('accommodationStatus');
+
+        accSelect.addEventListener('change', function() {
+            if (this.value === 'yes') {
+                accMessage.textContent = 'Recommended hotels near the venue (Sheraton Grand, Brigade Gateway) will be shared with you shortly.';
+                accMessage.style.display = 'block';
+            } else if (this.value === 'no') {
+                accMessage.textContent = 'Thank you for confirming your choice.';
+                accMessage.style.display = 'block';
+            } else {
+                accMessage.style.display = 'none';
+            }
+        });
+
+        accSubmit.addEventListener('click', async function () {
+            accStatus.style.display = 'block';
+            accStatus.textContent = '';
+
+            if (!registrationId) {
+                accStatus.textContent = 'Registration ID is missing. Please contact support.';
+                return;
+            }
+
+            if (!accSelect.value) {
+                accStatus.textContent = 'Please choose Yes or No before submitting.';
+                return;
+            }
+
+            accSubmit.disabled = true;
+            accSubmit.textContent = 'Submitting...';
+            accStatus.textContent = 'Saving your accommodation choice...';
+
+            try {
+                const response = await fetch(GARV_API_BASE_URL + '/registrations/accommodation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        registrationId: registrationId,
+                        accommodationRequired: accSelect.value
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || 'Unable to save accommodation choice');
+
+                accStatus.textContent = 'Accommodation choice saved successfully.';
+            } catch (error) {
+                accStatus.textContent = error.message || 'Unable to save accommodation choice.';
+            } finally {
+                accSubmit.disabled = false;
+                accSubmit.textContent = 'Submit';
+            }
+        });
+    </script>
+</body>
+
+</html>
